@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>検索ランチャー</title>
+<style>
+body { font-family: sans-serif; text-align: center; padding-top: 50px; background: #fafafa; }
+input { width: 70%; padding: 10px; font-size: 16px; }
+button { padding: 10px 20px; font-size: 16px; margin-left: 10px; }
+pre { text-align: left; margin: 20px auto; width: 80%; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h2>🔍 自動保存つき検索ランチャー</h2>
+<input id="query" type="text" placeholder="検索語を入力">
+<button onclick="search()">Google検索</button>
+<button onclick="showLogs()">履歴を見る</button>
+<button onclick="clearLogs()">履歴を消す</button>
+
+<pre id="logArea" style="display:none;"></pre>
+
+<script>
+function search() {
+  const q = document.getElementById('query').value.trim();
+  if (!q) return;
+
+  // 🔹 検索履歴をlocalStorageに保存
+  let logs = localStorage.getItem('searchLog') || '';
+  logs += q + '\n';
+  localStorage.setItem('searchLog', logs);
+
+  // 🔹 Google検索を開く
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
+
+  // 入力欄をクリア
+  document.getElementById('query').value = '';
+}
+
+function showLogs() {
+  const logs = localStorage.getItem('searchLog') || '(まだ履歴がありません)';
+  const logArea = document.getElementById('logArea');
+  logArea.style.display = 'block';
+  logArea.textContent = logs;
+}
+
+function clearLogs() {
+  if (confirm('履歴を削除しますか？')) {
+    localStorage.removeItem('searchLog');
+    document.getElementById('logArea').textContent = '(履歴を削除しました)';
+  }
+}
+</script>
+</body>
+</html>
